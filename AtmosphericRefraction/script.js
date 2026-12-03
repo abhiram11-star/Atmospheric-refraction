@@ -211,7 +211,28 @@ function playSound(type) {
 let currentQuestion = 0;
 let score = 0;
 let answered = false;
+// QUIZ MEME SOUND EFFECTS
 
+function playSound(type) {
+    let sound;
+
+    if (type === "correct") {
+        sound = document.getElementById("correct-sound");
+    } 
+    else if (type === "wrong") {
+        sound = document.getElementById("wrong-sound");
+    } 
+    else if (type === "victory") {
+        sound = document.getElementById("complete-sound");
+    }
+
+    if (sound) {
+        sound.currentTime = 0;
+        sound.play().catch(error => {
+            console.log("Quiz sound could not play:", error);
+        });
+    }
+}
 const questionElement = document.getElementById("question");
 const optionsElement = document.getElementById("options");
 const feedbackElement = document.getElementById("feedback");
@@ -364,3 +385,35 @@ if (finale) {
     finaleObserver.observe(finale);
 }
 
+
+/* =====================================
+   CINEMATIC BACKGROUND SOUND
+===================================== */
+
+const soundButton = document.getElementById("sound-toggle");
+const backgroundAudio = document.getElementById("background-audio");
+
+soundButton.addEventListener("click", async () => {
+
+    if (backgroundAudio.paused) {
+
+        try {
+            backgroundAudio.volume = 0.25;
+
+            await backgroundAudio.play();
+
+            soundButton.textContent = "🔊 SOUND ON";
+
+        } catch (error) {
+            soundButton.textContent = "⚠️ SOUND ERROR";
+            console.log("Audio could not play:", error);
+        }
+
+    } else {
+
+        backgroundAudio.pause();
+
+        soundButton.textContent = "🔇 SOUND OFF";
+    }
+
+});

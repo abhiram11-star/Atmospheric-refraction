@@ -1539,3 +1539,58 @@ footer p {
         padding-top: 20px;
     }
 }
+
+/* =====================================
+   CINEMATIC SOUND CONTROL
+===================================== */
+
+.sound-toggle {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+
+    padding: 13px 22px;
+
+    background: rgba(15, 12, 18, 0.85);
+    color: #e9b77d;
+
+    border: 1px solid rgba(233, 183, 125, 0.6);
+    border-radius: 50px;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 0 15px rgba(233, 183, 125, 0.12),
+        inset 0 0 10px rgba(233, 183, 125, 0.04);
+
+    transition: all 0.35s ease;
+}
+
+.sound-toggle:hover {
+    background: #e9b77d;
+    color: #100b18;
+
+    box-shadow:
+        0 0 30px rgba(233, 183, 125, 0.45);
+
+    transform: translateY(-3px);
+}
+
+/* MOBILE SOUND BUTTON */
+
+@media (max-width: 600px) {
+    .sound-toggle {
+        right: 15px;
+        bottom: 15px;
+
+        padding: 11px 16px;
+        font-size: 10px;
+    }
+}
