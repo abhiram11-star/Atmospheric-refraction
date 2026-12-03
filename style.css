@@ -1539,3 +1539,106 @@ footer p {
         padding-top: 20px;
     }
 }
+
+/* =====================================
+   CINEMATIC SOUND CONTROL
+===================================== */
+
+.sound-toggle {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+
+    padding: 13px 22px;
+
+    background: rgba(15, 12, 18, 0.85);
+    color: #e9b77d;
+
+    border: 1px solid rgba(233, 183, 125, 0.6);
+    border-radius: 50px;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 0 15px rgba(233, 183, 125, 0.12),
+        inset 0 0 10px rgba(233, 183, 125, 0.04);
+
+    transition: all 0.35s ease;
+}
+
+.sound-toggle:hover {
+    background: #e9b77d;
+    color: #100b18;
+
+    box-shadow:
+        0 0 30px rgba(233, 183, 125, 0.45);
+
+    transform: translateY(-3px);
+}
+
+/* MOBILE SOUND BUTTON */
+
+@media (max-width: 600px) {
+    .sound-toggle {
+        right: 15px;
+        bottom: 15px;
+
+        padding: 11px 16px;
+        font-size: 10px;
+    }
+}
+/* CINEMATIC QUIZ RESULT */
+
+.final-result {
+    text-align: center;
+    padding: 25px;
+    animation: resultReveal 1s ease forwards;
+}
+
+.final-result h2 {
+    color: #ffd27a;
+    font-size: clamp(22px, 4vw, 36px);
+    text-shadow: 0 0 18px rgba(255, 190, 80, 0.6);
+    animation: resultGlow 2s infinite alternate;
+}
+
+.final-score {
+    font-size: clamp(55px, 10vw, 85px);
+    font-weight: 900;
+    color: #ffffff;
+    margin: 20px 0;
+    text-shadow: 0 0 25px rgba(255, 190, 80, 0.8);
+}
+
+.final-result p {
+    color: #ffd27a;
+    font-size: 20px;
+    letter-spacing: 3px;
+}
+
+@keyframes resultReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes resultGlow {
+    from {
+        text-shadow: 0 0 10px rgba(255, 190, 80, 0.3);
+    }
+    to {
+        text-shadow: 0 0 25px rgba(255, 190, 80, 0.9);
+    }
+}
